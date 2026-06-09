@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Projeto educativo sobre o cultivo do café no Brasil usando HTML e CSS. Aprenda sobre o processo, regiões produtoras e sustentabilidade.">
+    <title>Cultivo do Café • Projeto HTML &amp; CSS</title>
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Inter:wght@300;400;500;600&amp;display=swap');
+        
+        :root {
+            --coffee-brown: #5D4037;
+            --coffee-dark: #3E2723;
+            --leaf-green: #2E7D32;
+            --cream: #F5F0E6;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-serif {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .coffee-bg {
+            background-color: #3E2723;
+        }
+
+        .section-header {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(to right, #5D4037, #8D6E63);
+            border-radius: 3px;
+        }
+
+        .nav-link {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: #5D4037;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #5D4037;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .coffee-card {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 1px solid #E8DFD0;
+        }
+        
+        .coffee-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgb(93 64 55 / 0.15);
+            border-color: #C4A484;
+        }
+
+        .step-card {
+            transition: all 0.3s ease;
+        }
+        
+        .step-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #5D4037, #8D6E63);
+            color: white;
+            box-shadow: 0 10px 15px -3px rgb(93 64 55 / 0.3);
+        }
+
+        .hero-bg {
+            background-image: linear-gradient(rgba(62, 39, 35, 0.65), rgba(62, 39, 35, 0.75)), url('https://picsum.photos/id/1016/2000/1200');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(#8D6E63, #5D4037);
+        }
+
+        .fact-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .fact-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .process-step {
+            position: relative;
+        }
+        
+        .process-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 28px;
+            top: 70px;
+            bottom: -20px;
+            width: 3px;
+            background: #D4C5B0;
+            z-index: 0;
+        }
+
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+
+        .coffee-gradient {
+            background: linear-gradient(135deg, #5D4037 0%, #8D6E63 100%);
+        }
+    </style>
+</head>
+<body class="smooth-scroll bg-[#F8F4ED] text-[#3E2723]">
+    <!-- NAVBAR -->
+    <nav class="bg-white border-b border-[#E8DFD0] sticky top-0 z-50">
+        <div class="max-w-screen-xl mx-auto">
+            <div class="px-6 py-4 flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center gap-x-3">
+                    <div class="w-11 h-11 bg-[#5D4037] rounded-2xl flex items-center justify-center shadow-inner">
+                        <i class="fa-solid fa-coffee text-white text-3xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-2xl tracking-tighter heading-serif text-[#3E2723]">Cultivo do Café</span>
+                        <span class="block text-[10px] text-[#8D6E63] -mt-1 font-medium">PROJETO HTML &amp; CSS</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                    <a href="#sobre" class="nav-link text-[#3E2723] hover:text-[#5D4037]">Sobre o Cultivo</a>
+                    <a href="#processo" class="nav-link text-[#3E2723] hover:text-[#5D4037]">O Processo</a>
+                    <a href="#regioes" class="nav-link text-[#3E2723] hover:text-[#5D4037]">Regiões Produtoras</a>
+                    <a href="#sustentabilidade" class="nav-link text-[#3E2723] hover:text-[#5D4037]">Sustentabilidade</a>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="hidden md:block">
+                    <a href="#curiosidades" 
+                       class="px-5 py-2.5 bg-[#5D4037] hover:bg-[#3E2723] transition-colors text-white text-sm font-semibold rounded-3xl flex items-center gap-x-2 shadow-sm">
+                        <i class="fa-solid fa-lightbulb mr-1"></i>
+                        <span>Curiosidades</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn"
+                        class="md:hidden w-10 h-10 flex items-center justify-center text-[#5D4037] hover:bg-[#F5F0E6] rounded-2xl transition-colors">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-[#E8DFD0]">
+            <div class="px-6 py-4 flex flex-col gap-y-3 text-sm font-medium">
+                <a href="#sobre" class="py-2 text-[#3E2723] mobile-nav-link">Sobre o Cultivo</a>
+                <a href="#processo" class="py-2 text-[#3E2723] mobile-nav-link">O Processo</a>
+                <a href="#regioes" class="py-2 text-[#3E2723] mobile-nav-link">Regiões Produtoras</a>
+                <a href="#sustentabilidade" class="py-2 text-[#3E2723] mobile-nav-link">Sustentabilidade</a>
+                <a href="#curiosidades" class="mt-2 px-5 py-2.5 bg-[#5D4037] text-white text-center rounded-3xl font-semibold">Ver Curiosidades</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero-bg h-[100dvh] min-h-[620px] flex items-center relative">
+        <div class="max-w-screen-xl mx-auto px-6 pt-12 pb-20">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-x-2 bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-3xl mb-6 shadow-sm border border-white/60">
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-globe text-[#5D4037] mr-2"></i>
+                        <span class="text-sm font-semibold text-[#3E2723]">Maior produtor mundial de café</span>
+                    </div>
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl leading-[1.05] font-bold tracking-tighter heading-serif text-white mb-6">
+                    O Cultivo do<br>Café no Brasil
+                </h1>
+                
+                <p class="max-w-lg text-xl text-white/90 mb-8">
+                    Descubra como nasce o café que você toma todos os dias. 
+                    Uma jornada do plantio à xícara com tecnologia, tradição e muito carinho.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#processo" 
+                       class="group inline-flex items-center justify-center gap-x-3 bg-white hover:bg-[#F5F0E6] transition-all px-8 py-4 rounded-3xl font-semibold text-[#3E2723] shadow-lg active:scale-[0.985]">
+                        <span>Conhecer o Processo</span>
+                        <i class="fa-solid fa-arrow-right group-active:translate-x-1 transition-transform"></i>
+                    </a>
+                    
+                    <a href="#regioes" 
+                       class="inline-flex items-center justify-center gap-x-3 border border-white/70 hover:bg-white/10 transition-colors px-8 py-4 rounded-3xl font-semibold text-white">
+                        <i class="fa-solid fa-map-marked mr-2"></i>
+                        <span>Explorar Regiões</span>
+                    </a>
+                </div>
+                
+                <div class="mt-10 flex items-center gap-x-4 text-white/80 text-sm">
+                    <div class="flex -space-x-2">
+                        <div class="w-7 h-7 bg-white/90 rounded-full border border-white overflow-hidden"><img src="https://picsum.photos/id/1005/28/28" class="object-cover"></div>
+                        <div class="w-7 h-7 bg-white/90 rounded-full border border-white overflow-hidden"><img src="https://picsum.photos/id/1011/28/28" class="object-cover"></div>
+                        <div class="w-7 h-7 bg-white/90 rounded-full border border-white overflow-hidden"><img src="https://picsum.photos/id/160/28/28" class="object-cover"></div>
+                    </div>
+                    <span class="text-xs">+ de 2 milhões de pessoas trabalham com café no Brasil</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 hidden md:flex flex-col items-center text-white/60">
+            <span class="text-xs tracking-[2px] mb-1">ROLE PARA DESCOBRIR</span>
+            <i class="fa-solid fa-chevron-down animate-bounce"></i>
+        </div>
+    </header>
+
+    <!-- STATS SECTION -->
+    <div class="max-w-screen-xl mx-auto px-6 -mt-8 relative z-10">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 bg-white rounded-3xl shadow-xl border border-[#E8DFD0] p-2">
+            <div class="flex items-center gap-x-4 px-5 py-4">
+                <div class="w-12 h-12 bg-[#F5F0E6] rounded-2xl flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-globe text-3xl text-[#5D4037]"></i>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold text-[#3E2723] stat-number">40%</div>
+                    <div class="text-sm text-[#8D6E63]">da produção mundial</div>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-x-4 px-5 py-4 border-l border-[#E8DFD0]">
+                <div class="w-12 h-12 bg-[#F5F0E6] rounded-2xl flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-seedling text-3xl text-[#2E7D32]"></i>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold text-[#3E2723] stat-number">2,3 mi</div>
+                    <div class="text-sm text-[#8D6E63]">hectares cultivados</div>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-x-4 px-5 py-4 border-l border-[#E8DFD0]">
+                <div class="w-12 h-12 bg-[#F5F0E6] rounded-2xl flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-users text-3xl text-[#5D4037]"></i>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold text-[#3E2723] stat-number">300 mil</div>
+                    <div class="text-sm text-[#8D6E63]">famílias produtoras</div>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-x-4 px-5 py-4 border-l border-[#E8DFD0]">
+                <div class="w-12 h-12 bg-[#F5F0E6] rounded-2xl flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-calendar text-3xl text-[#5D4037]"></i>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold text-[#3E2723] stat-number">8-9</div>
+                    <div class="text-sm text-[#8D6E63]">meses até a colheita</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SOBRE O CULTIVO -->
+    <section id="sobre" class="max-w-screen-xl mx-auto px-6 pt-20 pb-12">
+        <div class="grid md:grid-cols-12 gap-x-12 items-center">
+            <div class="md:col-span-7">
+                <div class="max-w-lg">
+                    <span class="px-4 py-1 bg-[#F5F0E6] text-[#5D4037] text-xs font-bold tracking-widest rounded-3xl">DESDE 1727 NO BRASIL</span>
+                    
+                    <h2 class="heading-serif text-5xl leading-none font-bold tracking-tighter mt-4 mb-6">O que é o cultivo do café?</h2>
+                    
+                    <div class="space-y-4 text-[15.5px] text-[#4A3728]">
+                        <p>O cultivo do café é uma das atividades agrícolas mais importantes do Brasil. O país é o maior produtor e exportador de café do mundo há mais de 150 anos.</p>
+                        
+                        <p>Existem duas espécies principais cultivadas comercialmente: <strong class="font-semibold">Coffea arabica</strong> (arábica) e <strong class="font-semibold">Coffea canephora</strong> (robusta ou conilon). A arábica representa cerca de 70% da produção brasileira e é considerada de maior qualidade.</p>
+                    </div>
+                    
+                    <div class="mt-8 flex items-center gap-x-4">
+                        <div class="px-5 py-2 bg-white border border-[#E8DFD0] rounded-3xl text-sm flex items-center gap-x-2">
+                            <i class="fa-solid fa-check text-[#2E7D32]"></i>
+                            <span class="font-medium">Cultura de alto valor agregado</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="md:col-span-5 mt-10 md:mt-0">
+                <div class="bg-white border border-[#E8DFD0] rounded-3xl p-2 shadow-sm">
+                    <img src="https://picsum.photos/id/1016/800/600" 
+                         alt="Plantação de café no Brasil com montanhas ao fundo" 
+                         class="rounded-3xl w-full aspect-video object-cover">
+                    <div class="px-5 py-4 text-xs text-[#8D6E63]">
+                        Plantação de café em Minas Gerais — principal estado produtor do Brasil
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HISTÓRIA RÁPIDA -->
+    <section class="bg-white border-y border-[#E8DFD0]">
+        <div class="max-w-screen-xl mx-auto px-6 py-14">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-10">
+                <div>
+                    <h2 class="heading-serif text-4xl font-bold tracking-tight">Uma história que começou na Etiópia</h2>
+                    <p class="text-[#8D6E63] mt-2">E chegou ao Brasil em 1727</p>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Timeline cards -->
+                <div class="bg-[#F8F4ED] rounded-3xl p-6 border border-[#E8DFD0]">
+                    <div class="text-[#5D4037] text-xs font-bold tracking-widest mb-1">SÉCULO IX</div>
+                    <h4 class="font-semibold text-xl mb-2">Descoberta na Etiópia</h4>
+                    <p class="text-sm text-[#5D4037]/80">Lendas contam que um pastor chamado Kaldi descobriu os efeitos energéticos das cerejas vermelhas de café.</p>
+                </div>
+                
+                <div class="bg-[#F8F4ED] rounded-3xl p-6 border border-[#E8DFD0]">
+                    <div class="text-[#5D4037] text-xs font-bold tracking-widest mb-1">1727</div>
+                    <h4 class="font-semibold text-xl mb-2">Chegada ao Brasil</h4>
+                    <p class="text-sm text-[#5D4037]/80">O sargento-mor Francisco de Melo Palheta trouxe as primeiras mudas de café da Guiana Francesa para o Pará.</p>
+                </div>
+                
+                <div class="bg-[#F8F4ED] rounded-3xl p-6 border border-[#E8DFD0]">
+                    <div class="text-[#5D4037] text-xs font-bold tracking-widest mb-1">SÉC. XIX - HOJE</div>
+                    <h4 class="font-semibold text-xl mb-2">Líder mundial</h4>
+                    <p class="text-sm text-[#5D4037]/80">O Brasil se tornou o maior produtor mundial e continua inovando com técnicas sustentáveis e variedades resistentes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONDIÇÕES IDEAIS -->
+    <section class="max-w-screen-xl mx-auto px-6 py-16">
+        <div class="text-center mb-12">
+            <span class="text-[#5D4037] text-sm font-bold tracking-[1.5px]">O SEGREDO ESTÁ NO TERROIR</span>
+            <h2 class="heading-serif text-5xl font-bold tracking-tighter mt-3">Condições Ideais para o Cultivo</h2>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="coffee-card bg-white p-7 rounded-3xl border border-[#E8DFD0]">
+                <div class="w-14 h-14 bg-[#E8F5E9] rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-temperature-high text-[#2E7D32] text-3xl"></i>
+                </div>
+                <h3 class="font-semibold text-xl mb-3">Clima e Temperatura</h3>
+                <p class="text-[#5D4037]/80 text-[15px]">Temperatura ideal entre <strong>18°C e 24°C</strong>. A arábica prefere climas mais amenos e altitude elevada.</p>
+            </div>
+            
+            <div class="coffee-card bg-white p-7 rounded-3xl border border-[#E8DFD0]">
+                <div class="w-14 h-14 bg-[#E8F5E9] rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-mountain text-[#5D4037] text-3xl"></i>
+                </div>
+                <h3 class="font-semibold text-xl mb-3">Altitude</h3>
+                <p class="text-[#5D4037]/80 text-[15px]">A arábica cresce melhor entre <strong>600 e 2.000 metros</strong> de altitude. Quanto mais alta, mais complexos os sabores.</p>
+            </div>
+            
+            <div class="coffee-card bg-white p-7 rounded-3xl border border-[#E8DFD0]">
+                <div class="w-14 h-14 bg-[#E8F5E9] rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-cloud-rain text-[#2E7D32] text-3xl"></i>
+                </div>
+                <h3 class="font-semibold text-xl mb-3">Chuva e Irrigação</h3>
+                <p class="text-[#5D4037]/80 text-[15px]">Necessita de <strong>1.500 a 2.500 mm</strong> de chuva por ano. Em regiões secas, irrigação por gotejamento é essencial.</p>
+            </div>
+            
+            <div class="coffee-card bg-white p-7 rounded-3xl border border-[#E8DFD0]">
+                <div class="w-14 h-14 bg-[#E8F5E9] rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-seedling text-[#2E7D32] text-3xl"></i>
+                </div>
+                <h3 class="font-semibold text-xl mb-3">Solo</h3>
+                <p class="text-[#5D4037]/80 text-[15px]">Solos bem drenados, ricos em matéria orgânica e com pH entre <strong>5,0 e 6,5</strong>. O café não tolera encharcamento.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- O PROCESSO DE CULTIVO -->
+    <section id="processo" class="bg-[#3E2723] text-white py-16">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-12">
+                <div>
+                    <span class="px-4 py-1 bg-white/10 text-white text-xs font-bold tracking-widest rounded-3xl">DO GRÃO À XÍCARA</span>
+                    <h2 class="heading-serif text-white text-5xl font-bold tracking-tighter mt-4">O Processo de Cultivo</h2>
+                </div>
+                <p class="max-w-xs text-white/70 mt-4 md:mt-0">Conheça as principais etapas do cultivo do café brasileiro.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Step 1 -->
+                <div class="process-step bg-white/5 hover:bg-white/10 transition-colors border border-white/10 rounded-3xl p-7 group">
+                    <div class="flex items-center gap-x-4 mb-5">
+                        <div class="step-number w-9 h-9 rounded-2xl flex items-center justify-center font-bold flex-shrink-0">01</div>
+                        <h4 class="font-semibold text-xl">Preparação das Mudas</h4>
+                    </div>
+                    <p class="text-white/80 text-[15px]">As sementes são selecionadas e germinadas em viveiros. Após 6 a 12 meses, as mudas estão prontas para o plantio definitivo.</p>
+                    <div class="mt-4 text-xs text-[#C4A484] flex items-center gap-x-1">
+                        <i class="fa-solid fa-clock"></i> <span>6 a 12 meses</span>
+                    </div>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="process-step bg-white/5 hover:bg-white/10 transition-colors border border-white/10 rounded-3xl p-7 group">
+                    <div class="flex items-center gap-x-4 mb-5">
+                        <div class="step-number w-9 h-9 rounded-2xl flex items-center justify-center font-bold flex-shrink-0">02</div>
+                        <h4 class="font-semibold text-xl">Plantio</h4>
+                    </div>
+                    <p class="text-white/80 text-[15px]">As mudas são plantadas em covas preparadas com adubo orgânico. O espaçamento varia conforme a variedade e o sistema de cultivo (sol ou sombreado).</p>
+                    <div class="mt-4 text-xs text-[#C4A484] flex items-center gap-x-1">
+                        <i class="fa-solid fa-clock"></i> <span>Março a Setembro</span>
+                    </div>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="process-step bg-white/5 hover:bg-white/10 transition-colors border border-white/10 rounded-3xl p-7 group">
+                    <div class="flex items-center gap-x-4 mb-5">
+                        <div class="step-number w-9 h-9 rounded-2xl flex items-center justify-center font-bold flex-shrink-0">03</div>
+                        <h4 class="font-semibold text-xl">Cuidados e Manutenção</h4>
+                    </div>
+                    <p class="text-white/80 text-[15px]">Adubação, poda, controle de plantas daninhas e irrigação quando necessário. O café exige atenção constante nos primeiros anos.</p>
+                    <div class="mt-4 text-xs text-[#C4A484] flex items-center gap-x-1">
+                        <i class="fa-solid fa-sync-alt"></i> <span>Contínuo</span>
+                    </div>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="process-step bg-white/5 hover:bg-white/10 transition-colors border border-white/10 rounded-3xl p-7 group">
+                    <div class="flex items-center gap-x-4 mb-5">
+                        <div class="step-number w-9 h-9 rounded-2xl flex items-center justify-center font-bold flex-shrink-0">04</div>
+                        <h4 class="font-semibold text-xl">Floração e Frutificação</h4>
+                    </div>
+                    <p class="text-white/80 text-[15px]">Após 2 a 4 anos, a planta floresce (pequenas flores brancas perfumadas). As cerejas demoram cerca de 8 a 9 meses para amadurecer.</p>
+                    <div class="mt-4 text-xs text-[#C4A484] flex items-center gap-x-1">
+                        <i class="fa-solid fa-clock"></i> <span>8 a 9 meses</span>
+                    </div>
+                </div>
+                
+                <!-- Step 5 -->
+                <div class="process-step bg-white/5 hover:bg-white/10 transition-colors border border-white/10 rounded-3xl p-7 group">
+                    <div class="flex items-center gap-x-4 mb-5">
+                        <div class="step-number w-9 h-9 rounded-2xl flex items-center justify-center font-bold flex-shrink-0">05</div>
+                        <h4 class="font-semibold text-xl">Colheita</h4>
+                    </div>
+                    <p class="text-white/80 text-[15px]">Pode ser manual (seletiva — melhor qualidade) ou mecânica. No Brasil, a colheita acontece principalmente entre maio e setembro.</p>
+                    <div class="mt-4 text-xs text-[#C4A484] flex items-center gap-x-1">
+                        <i class="fa-solid fa-hand-paper"></i> <span>Manual ou Mecânica</span>
+                    </div>
+                </div>
+                
+                <!-- Step 6 -->
+                <div class="process-step bg-white/5 hover:bg-white/10 transition-colors border border-white/10 rounded-3xl p-7 group">
+                    <div class="flex items-center gap-x-4 mb-5">
+                        <div class="step-number w-9 h-9 rounded-2xl flex items-center justify-center font-bold flex-shrink-0">06</div>
+                        <h4 class="font-semibold text-xl">Beneficiamento</h4>
+                    </div>
+                    <p class="text-white/80 text-[15px]">Após a colheita, as cerejas passam por secagem (via seca) ou lavagem e fermentação (via úmida). Em seguida, são secas até atingir 11-12% de umidade.</p>
+                    <div class="mt-4 text-xs text-[#C4A484] flex items-center gap-x-1">
+                        <i class="fa-solid fa-industry"></i> <span>Pós-colheita</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center">
+                <p class="text-white/60 text-sm max-w-md mx-auto">A qualidade final do café depende diretamente de cada uma dessas etapas. Um bom manejo faz toda a diferença no sabor da bebida.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- REGIÕES PRODUTORAS -->
+    <section id="regioes" class="max-w-screen-xl mx-auto px-6 py-16">
+        <div class="text-center mb-12">
+            <span class="text-[#5D4037] text-sm font-bold tracking-[1.5px]">ONDE O CAFÉ BRASILEIRO NASCE</span>
+            <h2 class="heading-serif text-5xl font-bold tracking-tighter mt-3">Principais Regiões Produtoras</h2>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Região 1 -->
+            <div class="coffee-card group bg-white rounded-3xl overflow-hidden border border-[#E8DFD0]">
+                <div class="h-44 overflow-hidden relative">
+                    <img src="https://picsum.photos/id/1005/600/400" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Plantação de café em Minas Gerais">
+                    <div class="absolute top-4 right-4 bg-white/95 text-[#3E2723] text-xs font-bold px-3.5 py-1 rounded-3xl shadow">50%+</div>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-2xl">Minas Gerais</h3>
+                        <span class="text-xs px-3 py-1 bg-[#E8F5E9] text-[#2E7D32] rounded-3xl font-medium">Sul + Cerrado</span>
+                    </div>
+                    <p class="mt-3 text-sm text-[#5D4037]/80">Maior produtor do Brasil e do mundo. Destaque para o Sul de Minas, Cerrado Mineiro e Chapada de Minas. Cafés de alta qualidade e complexidade.</p>
+                    <div class="mt-4 flex gap-x-2 text-xs">
+                        <span class="bg-[#F5F0E6] px-3 py-1 rounded-3xl">Arábica</span>
+                        <span class="bg-[#F5F0E6] px-3 py-1 rounded-3xl">Alta qualidade</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Região 2 -->
+            <div class="coffee-card group bg-white rounded-3xl overflow-hidden border border-[#E8DFD0]">
+                <div class="h-44 overflow-hidden relative">
+                    <img src="https://picsum.photos/id/160/600/400" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Plantação de café no Espírito Santo">
+                    <div class="absolute top-4 right-4 bg-white/95 text-[#3E2723] text-xs font-bold px-3.5 py-1 rounded-3xl shadow">~25%</div>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-2xl">Espírito Santo</h3>
+                        <span class="text-xs px-3 py-1 bg-[#FFF3E0] text-[#E65100] rounded-3xl font-medium">Conilon</span>
+                    </div>
+                    <p class="mt-3 text-sm text-[#5D4037]/80">Maior produtor de café conilon (robusta) do Brasil. Clima quente e úmido favorece essa variedade mais resistente e produtiva.</p>
+                    <div class="mt-4 flex gap-x-2 text-xs">
+                        <span class="bg-[#F5F0E6] px-3 py-1 rounded-3xl">Robusta/Conilon</span>
+                        <span class="bg-[#F5F0E6] px-3 py-1 rounded-3xl">Maior produtividade</span>
+                    </div>
+                </div>
+            </div>
